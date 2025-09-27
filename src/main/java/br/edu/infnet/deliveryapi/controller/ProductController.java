@@ -11,7 +11,7 @@ import br.edu.infnet.deliveryapi.service.ProductService;
 import br.edu.infnet.deliveryapi.service.dto.ProductDTO;
 
 @Controller
-@RequestMapping("/products")
+@RequestMapping("/api/product")
 public class ProductController {
 
 	private final ProductService productService;

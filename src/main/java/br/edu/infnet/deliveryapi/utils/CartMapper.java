@@ -19,7 +19,7 @@ public class CartMapper {
         CartDTO dto = new CartDTO();
         dto.setId(cart.getId());
         dto.setUserId(cart.getUser().getId());
-        dto.setUsername(cart.getUser().getUsername());
+        dto.setUsername(cart.getUser().getName());
         dto.setCreatedDate(cart.getCreatedDate());
         
         List<CartItemDTO> itemDTOs = cart.getItems().stream()
@@ -33,7 +33,6 @@ public class CartMapper {
         dto.setTotalAmount(totalAmount);
         dto.setTotalItems(totalItems);
         
-        // Criar mapa de sumário
         Map<String, Object> summary = createSummary(cart, itemDTOs, totalAmount, totalItems);
         dto.setSummary(summary);
         
@@ -71,7 +70,7 @@ public class CartMapper {
         
         summary.put("cartId", cart.getId());
         summary.put("userId", cart.getUser().getId());
-        summary.put("username", cart.getUser().getUsername());
+        summary.put("username", cart.getUser().getName());
         summary.put("createdDate", cart.getCreatedDate());
         summary.put("totalAmount", totalAmount);
         summary.put("totalItems", totalItems);

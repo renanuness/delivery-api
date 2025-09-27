@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS orders (
     total_amount DECIMAL(10, 2),
     status VARCHAR(50),
     order_date TIMESTAMP,
-	oberservations VARCHAR(400),
+	observations VARCHAR(400),
 	credit_card_id BIGINT,
     FOREIGN KEY (user_id) REFERENCES users(id),
 	FOREIGN KEY (address_id) REFERENCES address(id),
@@ -73,6 +73,6 @@ CREATE TABLE IF NOT EXISTS order_item (
     order_id BIGINT,
     product_id BIGINT,
     price DECIMAL(10, 2),
-	oberservations VARCHAR(400),
+	observations VARCHAR(400),
     FOREIGN KEY (order_id) REFERENCES orders(id)
 );

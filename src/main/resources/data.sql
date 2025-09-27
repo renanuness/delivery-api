@@ -8,7 +8,7 @@ MERGE INTO product (id, name, description, price, stock_quantity, is_active) VAL
 (7,'Sorvete de Chocolate', 'Sorvete cremoso de chocolate com calda', 12.90, 40, true);
 
 MERGE INTO users (id, name, email, password, created_at) KEY(id) VALUES 
-(1, 'João Silva', 'joa@email.com', 'Senha@123',CURRENT_TIMESTAMP),
+(1, 'João Silva', 'joao@email.com', 'Senha@123',CURRENT_TIMESTAMP),
 (2, 'Maria Silva', 'maria@email.com', 'Senha@123', CURRENT_TIMESTAMP);
 
 MERGE INTO address(id, user_id, complete_address) KEY(id) VALUES

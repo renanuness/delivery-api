@@ -1,6 +1,5 @@
 package br.edu.infnet.deliveryapi.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -10,15 +9,17 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import br.edu.infnet.deliveryapi.domain.Cart;
 import br.edu.infnet.deliveryapi.service.CartService;
 import br.edu.infnet.deliveryapi.service.dto.CartDTO;
 
 @Controller
-@RequestMapping("/cart")
+@RequestMapping("/api/cart")
 public class CartController {
-	   @Autowired
-	    private CartService cartService;
+	    private final CartService cartService;
+	    
+	    public CartController(CartService cartService) {
+	    	this.cartService = cartService;
+	    }
 	    
 	    @PostMapping("/{userId}/items")
 	    public ResponseEntity<String> addItemToCart(

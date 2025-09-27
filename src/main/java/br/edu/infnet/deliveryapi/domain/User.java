@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 @Entity
 @Table(name = "users")
 public class User {
@@ -22,10 +24,10 @@ public class User {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Order> orders = new ArrayList<>();
     
+    @JsonManagedReference
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Address> addresses = new ArrayList<>();
     
-    // Constructors, getters, and setters
     public User() {}
     
     public User(String username, String email) {
@@ -36,7 +38,7 @@ public class User {
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     
-    public String getUsername() { return name; }
+    public String getName() { return name; }
     public void setUsername(String username) { this.name = username; }
     
     public String getEmail() { return email; }

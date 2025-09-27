@@ -96,4 +96,23 @@ public class Order {
     
     public List<OrderItem> getItems() { return items; }
     public void setItems(List<OrderItem> items) { this.items = items; }
+    
+    public static Order createNew(User user, Address address, Cart cart, String observations) {
+    	var order = new Order();
+    	order.setAddress(address);
+    	order.setUser(user);
+    	
+    	var orderItens = new ArrayList<OrderItem>();
+    	
+    	var price = new BigDecimal(0);
+    	for(var item : cart.getItems()) {
+    		orderItens.add(new OrderItem(order,  item.getProduct().getId(), item.getProduct().getPrice(), item.getQuantity()));
+    		price = price.add(item.getSubtotal());
+    	}
+    	
+    	order.setTotalAmount(price);
+    	order.setItems(orderItens);
+    	order.setObservations(observations != null ? observations : "");
+    	return order;
+    }
 }
